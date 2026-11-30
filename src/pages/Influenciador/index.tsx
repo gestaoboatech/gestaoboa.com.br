@@ -34,14 +34,14 @@ const FAQ_ITEMS: FAQItemData[] = [
       'Absolutamente nada! O cadastro no programa é 100% gratuito. Não há taxa de adesão, mensalidade ou qualquer cobrança. Você só tem a ganhar indicando um sistema que realmente transforma a rotina dos estabelecimentos de beleza.',
   },
   {
-    question: 'Como funciona a comissão de 10% recorrente?',
+    question: 'Como funciona a recompensa de R$ 100 no PIX e o 1 ano grátis?',
     answer:
-      'Diferente de cursos ou infoprodutos onde a comissão é paga uma única vez, no Gestão Boa a comissão é RECORRENTE. Isso significa que enquanto o salão, barbearia ou clínica indicado mantiver a assinatura ativa no sistema, você recebe 10% de cada mensalidade paga, todo santo mês, direto no seu PIX.',
+      'É simples e direto: a cada salão, barbearia ou clínica indicado que assinar o Gestão Boa usando seu cupom ou link, você ganha R$ 100 direto no seu PIX. Além disso, ao atingir 10 indicações convertidas, você também ganha 1 ano inteiro de acesso gratuito ao sistema Gestão Boa!',
   },
   {
-    question: 'Como e quando recebo minhas comissões?',
+    question: 'Como e quando recebo meus R$ 100 no PIX?',
     answer:
-      'Os repasses são realizados mensalmente de forma automática e transparente direto na chave PIX que você cadastrar neste formulário. Sem burocracia, sem limites absurdos para saque e sem taxas ocultas.',
+      'Os repasses de R$ 100 por indicação convertida são realizados de forma rápida e transparente direto na chave PIX que você cadastrar neste formulário. Sem burocracia, sem limites mínimos para saque e sem taxas ocultas.',
   },
   {
     question: 'Eu preciso dar suporte ou ensinar os clientes a usarem o sistema?',
@@ -59,9 +59,9 @@ const FAQ_ITEMS: FAQItemData[] = [
       'Você tem total liberdade: pode divulgar no Instagram (Stories, Reels, Bio, Direct), TikTok, canal no YouTube, grupos de WhatsApp e Telegram, em cursos presenciais ou online para cabeleireiros, manicures, barbeiros ou esteticistas, e até indicar diretamente para amigos donos de estabelecimentos.',
   },
   {
-    question: 'Por que o nicho de beleza e estética tem alta retenção?',
+    question: 'Por que o nicho de beleza e estética converte tão bem?',
     answer:
-      'Porque quando um salão ou clínica cadastra seus clientes, histórico de atendimentos e comissões no Gestão Boa, o sistema se torna o coração da operação dele. Eles não trocam de sistema facilmente, o que garante estabilidade e previsibilidade de renda para você a longo prazo.',
+      'Porque salões, barbearias e clínicas precisam organizar agenda, comandas e comissões todos os dias. Como o Gestão Boa resolve essas dores de forma simples, quem conhece o sistema pelo seu link ou cupom assina com muita facilidade.',
   },
 ];
 
@@ -139,11 +139,12 @@ const Influenciador: React.FC = () => {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // Simulator State
-  const [referredClients, setReferredClients] = useState<number>(20);
-  const avgSubscriptionPrice = 99.9; // Valor médio mensal de assinatura
-  const commissionRate = 0.1; // 10%
-  const monthlyEarnings = Math.round(referredClients * avgSubscriptionPrice * commissionRate);
-  const annualEarnings = monthlyEarnings * 12;
+  const [referredClients, setReferredClients] = useState<number>(10);
+  const pixPerReferral = 100; // R$ 100 no PIX por indicação
+  const freeYearGoal = 10; // 10 indicações = 1 ano grátis do sistema
+  const totalPixEarnings = referredClients * pixPerReferral;
+  const hasFreeYear = referredClients >= freeYearGoal;
+  const remainingForFreeYear = Math.max(0, freeYearGoal - referredClients);
 
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -190,8 +191,8 @@ const Influenciador: React.FC = () => {
   };
 
   const counter1 = useCounter(100, 1800);
-  const counter2 = useCounter(10, 1200);
-  const counter3 = useCounter(100, 1500);
+  const counter2 = useCounter(100, 1200);
+  const counter3 = useCounter(1, 1000);
 
   // Phone formatting (99) 99999-9999
   const formatPhone = (val: string) => {
@@ -302,15 +303,15 @@ const Influenciador: React.FC = () => {
         <title>Programa de Afiliados e Influenciadores | Gestão Boa</title>
         <meta
           name="description"
-          content="Transforme sua audiência no nicho de beleza e estética em renda recorrente mensal. Seja um parceiro oficial do Gestão Boa, ganhe 10% todo mês direto no PIX e tenha materiais prontos para divulgar."
+          content="Transforme sua audiência no nicho de beleza e estética em ganhos reais. Seja um parceiro oficial do Gestão Boa, ganhe R$ 100 no PIX por indicação e, com 10 indicações, ganhe 1 ano de graça do sistema."
         />
         <meta
           property="og:title"
-          content="Programa de Afiliados Gestão Boa — 10% Recorrente no Nicho de Beleza"
+          content="Programa de Afiliados Gestão Boa — R$ 100 no PIX por Indicação"
         />
         <meta
           property="og:description"
-          content="Ganhe comissões recorrentes todo mês no PIX indicando o Gestão Boa para salões de beleza, barbearias e clínicas de estética."
+          content="Ganhe R$ 100 no PIX por cada indicação convertida e desbloqueie 1 ano de graça do sistema Gestão Boa ao indicar 10 pessoas."
         />
       </Helmet>
 
@@ -329,14 +330,14 @@ const Influenciador: React.FC = () => {
 
             <h1 className="aff-hero-title">
               Transforme sua audiência de beleza em{' '}
-              <span className="aff-gradient-text">renda recorrente todo mês</span>
+              <span className="aff-gradient-text">R$ 100 no PIX por indicação</span>
             </h1>
 
             <p className="aff-hero-subtitle">
               Seja um embaixador do <strong>Gestão Boa</strong>. Indique o sistema de gestão mais
-              fácil e completo para salões, barbearias e clínicas de estética, e receba{' '}
-              <strong>10% de comissão todo mês</strong> direto no seu PIX enquanto eles forem
-              assinantes.
+              fácil e completo para salões, barbearias e clínicas de estética, ganhe{' '}
+              <strong>R$ 100 no PIX por indicação</strong> e, ao indicar{' '}
+              <strong>10 pessoas, ganhe 1 ano de graça do sistema</strong>.
             </p>
 
             <div className="aff-hero-actions">
@@ -385,8 +386,8 @@ const Influenciador: React.FC = () => {
               <div className="aff-visual-floating-badge aff-badge-bottom">
                 <div className="aff-pix-icon">⚡ PIX</div>
                 <div>
-                  <p className="aff-badge-title">10% Todo Mês</p>
-                  <p className="aff-badge-desc">Comissão recorrente na sua conta</p>
+                  <p className="aff-badge-title">R$ 100 no PIX</p>
+                  <p className="aff-badge-desc">+ 1 ano grátis com 10 indicações</p>
                 </div>
               </div>
             </div>
@@ -407,22 +408,22 @@ const Influenciador: React.FC = () => {
           <div className="aff-stat-divider" />
 
           <div className="aff-stat-card" ref={counter2.ref}>
-            <div className="aff-stat-number">{counter2.count}%</div>
-            <div className="aff-stat-label">Comissão recorrente todo mês</div>
+            <div className="aff-stat-number">R$ {counter2.count}</div>
+            <div className="aff-stat-label">No PIX por cada indicação</div>
           </div>
 
           <div className="aff-stat-divider" />
 
           <div className="aff-stat-card" ref={counter3.ref}>
-            <div className="aff-stat-number">R$ 0</div>
-            <div className="aff-stat-label">Custo para participar do programa</div>
+            <div className="aff-stat-number">{counter3.count} Ano</div>
+            <div className="aff-stat-label">De sistema grátis com 10 indicações</div>
           </div>
 
           <div className="aff-stat-divider" />
 
           <div className="aff-stat-card">
-            <div className="aff-stat-number">100%</div>
-            <div className="aff-stat-label">Suporte técnico feito por nós</div>
+            <div className="aff-stat-number">R$ 0</div>
+            <div className="aff-stat-label">Custo para participar do programa</div>
           </div>
         </div>
       </section>
@@ -436,8 +437,8 @@ const Influenciador: React.FC = () => {
             <span className="aff-section-tag">Passo a Passo Simples</span>
             <h2 className="aff-section-title">Como funciona o Programa de Parceiros?</h2>
             <p className="aff-section-subtitle">
-              Você só precisa seguir 3 passos para transformar suas recomendações em faturamento
-              mensal.
+              Você só precisa seguir 3 passos para ganhar R$ 100 no PIX por indicação e desbloquear
+              1 ano de graça do sistema.
             </p>
           </div>
 
@@ -471,10 +472,10 @@ const Influenciador: React.FC = () => {
               <div className="aff-step-icon-box">
                 <TrendingUp size={28} />
               </div>
-              <h3>Divulgue e lucre todo mês</h3>
+              <h3>Divulgue e ganhe no PIX</h3>
               <p>
-                Compartilhe no Instagram, TikTok, WhatsApp ou cursos. Enquanto os salões indicados
-                estiverem ativos, 10% da mensalidade cai no seu PIX!
+                Compartilhe no Instagram, TikTok, WhatsApp ou cursos. A cada indicação convertida,
+                R$ 100 caem no seu PIX — e com 10 indicações você ganha 1 ano de graça do sistema!
               </p>
             </div>
           </div>
@@ -636,7 +637,7 @@ const Influenciador: React.FC = () => {
                 <h4>Fala com algum desses públicos?</h4>
                 <p>
                   Seus seguidores já estão precisando de um sistema como esse hoje. Indique o Gestão
-                  Boa e garanta comissões recorrentes.
+                  Boa, ganhe R$ 100 no PIX por indicação e leve 1 ano grátis ao indicar 10 pessoas.
                 </p>
                 <button type="button" className="aff-btn-primary" onClick={scrollToForm}>
                   Pegar meu cupom agora
@@ -658,8 +659,8 @@ const Influenciador: React.FC = () => {
               Por que ser um parceiro afiliado do Gestão Boa?
             </h2>
             <p className="aff-section-subtitle">
-              Compare as vantagens com outros programas e veja por que a recorrência no mercado de
-              beleza é o melhor modelo de monetização.
+              Compare as vantagens e veja como é fácil ganhar dinheiro no PIX e ainda garantir 1 ano
+              de graça no sistema.
             </p>
           </div>
 
@@ -668,10 +669,10 @@ const Influenciador: React.FC = () => {
               <div className="aff-benefit-icon-wrapper">
                 <DollarSign size={24} />
               </div>
-              <h3>1. Renda Recorrente Mensal</h3>
+              <h3>1. R$ 100 no PIX por Indicação</h3>
               <p>
-                Você não ganha apenas no primeiro mês. Enquanto a barbearia ou salão continuar usando
-                o Gestão Boa, você recebe 10% de todas as mensalidades pagas, mês após mês.
+                A cada salão, barbearia ou clínica que assinar o Gestão Boa usando seu cupom ou
+                link, você recebe R$ 100 direto na sua chave PIX.
               </p>
             </div>
 
@@ -679,10 +680,10 @@ const Influenciador: React.FC = () => {
               <div className="aff-benefit-icon-wrapper">
                 <Zap size={24} />
               </div>
-              <h3>2. Pagamentos Rápidos no PIX</h3>
+              <h3>2. 1 Ano Grátis com 10 Indicações</h3>
               <p>
-                Sem intermediários complicados, taxas abusivas de saque ou prazos de 60 dias. Seus
-                repasses de comissão caem com segurança e pontualidade na chave PIX cadastrada.
+                Ao indicar 10 pessoas que assinarem o sistema, além de acumular R$ 1.000 no PIX,
+                você ganha 1 ano inteiro de Gestão Boa totalmente grátis.
               </p>
             </div>
 
@@ -723,10 +724,10 @@ const Influenciador: React.FC = () => {
               <div className="aff-benefit-icon-wrapper">
                 <Award size={24} />
               </div>
-              <h3>6. Altíssima Taxa de Retenção</h3>
+              <h3>6. Sem Limite de Indicações</h3>
               <p>
-                Diferente de cursos ou e-books, um sistema de gestão vira a espinha dorsal do salão.
-                A taxa de cancelamento é baixíssima, garantindo estabilidade aos seus ganhos.
+                Quanto mais você indica, mais você ganha no PIX. Não existe teto de ganhos: cada
+                novo estabelecimento indicado vale mais R$ 100 na sua conta.
               </p>
             </div>
           </div>
@@ -746,62 +747,76 @@ const Influenciador: React.FC = () => {
               </div>
               <h2>Quanto você pode faturar como parceiro?</h2>
               <p>
-                Arraste a barra abaixo e veja a projeção da sua renda mensal recorrente com base no
-                número de salões e clínicas que você indicar.
+                Arraste a barra abaixo e veja quanto você ganha no PIX com base no número de
+                estabelecimentos indicados — e acompanhe seu progresso para ganhar 1 ano de graça do
+                sistema.
               </p>
             </div>
 
             <div className="aff-simulator-body">
               <div className="aff-slider-container">
                 <div className="aff-slider-labels">
-                  <span className="aff-slider-title">Quantidade de estabelecimentos indicados:</span>
-                  <span className="aff-slider-current">{referredClients} salões / clínicas</span>
+                  <span className="aff-slider-title">Quantidade de indicações convertidas:</span>
+                  <span className="aff-slider-current">
+                    {referredClients} {referredClients === 1 ? 'indicação' : 'indicações'}
+                  </span>
                 </div>
 
                 <input
                   type="range"
-                  min={5}
-                  max={150}
-                  step={5}
+                  min={1}
+                  max={50}
+                  step={1}
                   value={referredClients}
                   onChange={(e) => setReferredClients(Number(e.target.value))}
                   className="aff-range-input"
                 />
 
                 <div className="aff-slider-ticks">
-                  <span>5 salões</span>
-                  <span>50 salões</span>
-                  <span>100 salões</span>
-                  <span>150 salões</span>
+                  <span>1 indicação</span>
+                  <span>10 (1 ano grátis!)</span>
+                  <span>25 indicações</span>
+                  <span>50 indicações</span>
                 </div>
               </div>
 
               <div className="aff-simulator-results">
                 <div className="aff-result-box aff-result-monthly">
-                  <span className="aff-result-caption">Sua comissão recorrente todo mês</span>
+                  <span className="aff-result-caption">Seus ganhos direto no PIX</span>
                   <div className="aff-result-val">
-                    R$ {monthlyEarnings.toLocaleString('pt-BR')}
-                    <span className="aff-result-period">/mês</span>
+                    R$ {totalPixEarnings.toLocaleString('pt-BR')}
+                    <span className="aff-result-period"> no PIX</span>
                   </div>
-                  <span className="aff-result-pill">⚡ Depositado no PIX</span>
+                  <span className="aff-result-pill">⚡ R$ 100 por cada indicação</span>
                 </div>
 
                 <div className="aff-result-box aff-result-annual">
-                  <span className="aff-result-caption">Ganho estimado em 1 ano</span>
+                  <span className="aff-result-caption">Bônus de assinatura do sistema</span>
                   <div className="aff-result-val">
-                    R$ {annualEarnings.toLocaleString('pt-BR')}
-                    <span className="aff-result-period">/ano</span>
+                    {hasFreeYear ? '1 Ano Grátis' : `Faltam ${remainingForFreeYear}`}
+                    {!hasFreeYear && (
+                      <span className="aff-result-period">
+                        {' '}
+                        {remainingForFreeYear === 1 ? 'indicação' : 'indicações'}
+                      </span>
+                    )}
                   </div>
-                  <span className="aff-result-subtext">Sem precisar atender nenhum cliente</span>
+                  <span className="aff-result-subtext">
+                    {hasFreeYear
+                      ? 'Meta de 10 indicações atingida! 1 ano de graça liberado 🎉'
+                      : 'Indique 10 pessoas para ganhar 1 ano de graça do sistema'}
+                  </span>
                 </div>
               </div>
 
               <div className="aff-simulator-footer">
                 <p>
-                  💡 <strong>Exemplo real:</strong> Indicando apenas{' '}
-                  <strong>{referredClients} profissionais</strong> (ou turmas de cursos de manicure,
-                  barbearia ou lash), você constrói uma renda passiva mensal garantida sem precisar
-                  criar produto ou dar suporte!
+                  💡 <strong>Exemplo real:</strong> Indicando{' '}
+                  <strong>{referredClients} {referredClients === 1 ? 'pessoa' : 'pessoas'}</strong>,
+                  você recebe <strong>R$ {totalPixEarnings.toLocaleString('pt-BR')} no PIX</strong>
+                  {hasFreeYear
+                    ? ' e ainda garante 1 ano inteiro de Gestão Boa totalmente grátis!'
+                    : ` — e faltam apenas ${remainingForFreeYear} para ganhar 1 ano de graça do sistema!`}
                 </p>
                 <button type="button" className="aff-btn-primary" onClick={scrollToForm}>
                   Quero começar a lucrar agora
@@ -822,7 +837,7 @@ const Influenciador: React.FC = () => {
             <span className="aff-section-tag">Depoimentos Reais da Plataforma</span>
             <h2 className="aff-section-title">Clientes reais que amam e não cancelam</h2>
             <p className="aff-section-subtitle">
-              Veja a satisfação de quem usa o Gestão Boa no dia a dia. É por essa retenção que suas comissões continuam caindo todo mês no seu PIX.
+              Veja a satisfação de quem usa o Gestão Boa no dia a dia. É por essa qualidade que seus indicados assinam rápido e você garante seus R$ 100 no PIX.
             </p>
           </div>
 
@@ -1010,7 +1025,7 @@ const Influenciador: React.FC = () => {
                   </div>
 
                   <div className="aff-input-group">
-                    <label htmlFor="pix_key">Chave PIX para Recebimento das Comissões *</label>
+                    <label htmlFor="pix_key">Chave PIX para Recebimento das Indicações *</label>
                     <input
                       id="pix_key"
                       type="text"
@@ -1021,7 +1036,7 @@ const Influenciador: React.FC = () => {
                       required
                     />
                     <span className="aff-input-help">
-                      Seus 10% de comissão recorrente serão transferidos diretamente para esta chave.
+                      Seus R$ 100 por cada indicação convertida serão transferidos diretamente para esta chave.
                     </span>
                   </div>
 
@@ -1138,7 +1153,7 @@ const Influenciador: React.FC = () => {
             <h2>Pronto para monetizar sua audiência no mercado da beleza?</h2>
             <p>
               Não deixe dinheiro na mesa. Cadastre-se agora mesmo, gere seu cupom exclusivo e comece
-              a receber comissões recorrentes no PIX todo mês.
+              a ganhar R$ 100 no PIX por indicação — e com 10 indicações, ganhe 1 ano de graça do sistema.
             </p>
             <button type="button" className="aff-btn-cta-large" onClick={scrollToForm}>
               🚀 Quero meu Cupom de Parceiro Agora
