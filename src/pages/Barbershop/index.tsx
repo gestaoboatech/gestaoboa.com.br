@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header";
@@ -6,6 +6,11 @@ import Footer from "../../components/Footer";
 import Button from "../../components/Button";
 import { FB_PIXEL } from "../../utils/pixel";
 import BarbershopHeroForm from "./components/BarbershopHeroForm";
+import LazyVideo from "../../components/LazyVideo";
+import AnimatedChat, { ChatMessage } from "./components/AnimatedChat";
+import { CanvasErrorBoundary } from "../../components/CanvasErrorBoundary";
+
+const HeroDepthCanvas = lazy(() => import("../../components/HeroDepthCanvas"));
 import { CheckCircleIcon, StarIcon } from "@heroicons/react/24/solid";
 import {
   CalendarDaysIcon,
@@ -69,15 +74,10 @@ import {
   WhatsAppBadge,
   WhatsAppHeading,
   WhatsAppDescription,
-  WhatsAppCounter,
   WhatsAppFeatures,
   WhatsAppFeatureCard,
   WhatsAppCTA,
   WhatsAppMockupContainer,
-  WAChatMockup,
-  WAChatHeader,
-  WAChatBody,
-  WABubble,
 } from "./styles";
 
 type PlanPeriod = "Anual" | "Semestral" | "Mensal";
@@ -111,9 +111,108 @@ const PLAN_PRICES: Record<
   },
 };
 
+
+const AI_CHAT: ChatMessage[] = [
+  { from: "bot", time: "16:52", content: "Oi! Em que posso te ajudar? 😊" },
+  { from: "user", time: "16:52", content: "quero um agendamento" },
+  {
+    from: "bot",
+    time: "16:52",
+    content: (
+      <>
+        Qual serviço você gostaria de agendar?
+        <br />• Corte Degradê por R$40,00
+        <br />• Barba por R$35,00
+        <br />• Corte+Sobrancelha por R$55,00
+        <br />• Cabelo+Barba por R$75,00
+      </>
+    ),
+  },
+  { from: "user", time: "16:52", content: "corte+sobrancelha" },
+  {
+    from: "bot",
+    time: "16:53",
+    content: "Não temos horários livres hoje. Quer outro dia? Qual dia prefere?",
+  },
+  { from: "user", time: "16:53", content: "pode ser para amanhã" },
+  {
+    from: "bot",
+    time: "16:54",
+    content:
+      "Amanhã temos horários com o Weller a partir das 08:30. Qual horário você prefere?",
+  },
+  { from: "user", time: "16:55", content: "pode ser 8:30 com o Weller" },
+  {
+    from: "bot",
+    time: "16:55",
+    content: (
+      <>
+        Seu agendamento está confirmado: <strong>Corte+Sobrancelha</strong> com
+        o Weller amanhã às <strong>08:30</strong>, por R$55,00. ✅
+      </>
+    ),
+  },
+];
+
+const AUTO_CHAT: ChatMessage[] = [
+  {
+    from: "bot",
+    badge: "⏰ Lembrete de Horário",
+    time: "10:30",
+    content:
+      "Fala, Lucas! 💈 Passando para lembrar do seu horário de Corte & Barba amanhã às 15:00.",
+  },
+  {
+    from: "bot",
+    badge: "🎂 Feliz Aniversário",
+    time: "09:00",
+    content:
+      "Parabéns, Lucas! Preparamos um presente: use o cupom NIVERVIP e ganhe 15% OFF na sua próxima visita! 🍺✂️",
+  },
+  {
+    from: "bot",
+    badge: "🔄 Convite de Retorno",
+    time: "11:00",
+    content:
+      "Sentimos sua falta por aqui, Lucas! Bora renovar o visual? Agende pelo nosso link. 💈",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    q: "Preciso instalar alguma coisa?",
+    a: "Não. Você pode usar pelo navegador, pelo app Android ou pelo iPhone. O cliente agenda pelo seu link ou pelo WhatsApp.",
+  },
+  {
+    q: "Como o atendente de IA funciona no WhatsApp?",
+    a: "Ele responde seus clientes, mostra serviços e valores, consulta a agenda real dos barbeiros e confirma o agendamento na conversa.",
+  },
+  {
+    q: "Preciso de cartão de crédito para testar?",
+    a: "Não. O teste de 10 dias é grátis e sem cartão de crédito.",
+  },
+  {
+    q: "Posso cancelar quando quiser?",
+    a: "Sim, sem burocracia. Você pode mudar de plano ou cancelar quando precisar.",
+  },
+  {
+    q: "Tem suporte se eu tiver dúvidas?",
+    a: "Sim. Nossa equipe te ajuda na configuração e no dia a dia pelo WhatsApp.",
+  },
+];
+
 const Barbershop: React.FC = () => {
   const navigate = useNavigate();
   const [planPeriod, setPlanPeriod] = useState<PlanPeriod>("Anual");
+  const [showDesktop3D, setShowDesktop3D] = useState(false);
+
+  useEffect(() => {
+    const isDesktop = window.innerWidth >= 960;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isDesktop && !reducedMotion) {
+      setShowDesktop3D(true);
+    }
+  }, []);
 
   const getPriceInfo = (key: keyof (typeof PLAN_PRICES)["Mensal"]) => {
     const currentPrice = PLAN_PRICES[planPeriod][key];
@@ -158,10 +257,10 @@ const Barbershop: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Gestão Boa - O Sistema Definitivo para Barbearias</title>
+        <title>Gestão Boa - Atendente com IA no WhatsApp para Barbearias</title>
         <meta
           name="description"
-          content="Automatize sua barbearia com agendamento online 24h, lembretes no WhatsApp e gestão financeira completa."
+          content="Atendente virtual com IA que agenda pelo WhatsApp, mensagens automáticas e gestão completa para sua barbearia. Teste grátis por 10 dias."
         />
       </Helmet>
 
@@ -171,23 +270,30 @@ const Barbershop: React.FC = () => {
         <Content>
           {/* HERO SECTION */}
           <HeroSection>
+            {showDesktop3D && (
+              <CanvasErrorBoundary fallback={null}>
+                <Suspense fallback={null}>
+                  <HeroDepthCanvas />
+                </Suspense>
+              </CanvasErrorBoundary>
+            )}
             <HeroGridContainer>
               <HeroLeftContent>
                 <HeroBadge>
                   <span>💈</span>
-                  Sistema Definitivo para Barbearias
+                  Atendente com IA + gestão para barbearias
                 </HeroBadge>
 
                 <HeroTitle>
                   Sua barbearia lotada.
                   <br />
-                  <span>Sem você atender o celular.</span>
+                  <span>A IA atende o WhatsApp por você.</span>
                 </HeroTitle>
 
                 <HeroSubtitle>
-                  Pare de perder tempo no WhatsApp. Tenha um sistema de
-                  agendamento online 24h, lembretes automáticos e controle financeiro
-                  completo. Profissionalize seu negócio hoje.
+                  Atendente virtual com IA que responde e agenda pelo WhatsApp,
+                  mensagens automáticas para seus clientes e gestão completa do
+                  negócio em um só sistema.
                 </HeroSubtitle>
 
                 <HeroChecklist>
@@ -206,7 +312,7 @@ const Barbershop: React.FC = () => {
                   <HeroChecklistItem>
                     <CheckCircleIcon />
                     <span>
-                      <strong>Reduza até 90% dos furos</strong> com lembretes automáticos
+                      <strong>Atendente de IA</strong> agenda clientes 24h no WhatsApp
                     </span>
                   </HeroChecklistItem>
                 </HeroChecklist>
@@ -214,7 +320,7 @@ const Barbershop: React.FC = () => {
                 <HeroSocialProofStrip>
                   <div className="stars">★★★★★</div>
                   <span>
-                    Nota <strong>4.9/5</strong> • Mais de <strong>16.000</strong> agendamentos realizados
+                    Nota <strong>4.9/5</strong> • Mais de <strong>60 mil</strong> agendamentos realizados
                   </span>
                 </HeroSocialProofStrip>
               </HeroLeftContent>
@@ -230,7 +336,7 @@ const Barbershop: React.FC = () => {
                 <span>Reais gerenciados</span>
               </div>
               <div>
-                <strong>+45k</strong>
+                <strong>+60 mil</strong>
                 <span>Agendamentos</span>
               </div>
               <div>
@@ -240,11 +346,105 @@ const Barbershop: React.FC = () => {
             </AuthorityStrip>
           </HeroSection>
 
-          {/* ESSENTIALS SECTION */}
+          {/* PILAR 1: ATENDENTE DE IA */}
+          <WhatsAppSection id="atendente-ia">
+            <div className="whatsapp-inner">
+              <WhatsAppContent>
+                <WhatsAppBadge>🤖 Atendente virtual com IA</WhatsAppBadge>
+                <WhatsAppHeading>
+                  Um atendente que responde e <span>agenda por você</span> no
+                  WhatsApp
+                </WhatsAppHeading>
+                <WhatsAppDescription>
+                  Seu cliente chama no WhatsApp, a IA mostra os serviços e
+                  valores, verifica os horários livres de cada barbeiro e
+                  confirma o agendamento. De dia, de noite e enquanto você
+                  corta.
+                </WhatsAppDescription>
+                <WhatsAppFeatures>
+                  <WhatsAppFeatureCard>
+                    <div className="feature-icon">💬</div>
+                    <div className="feature-title">Responde dúvidas</div>
+                    <div className="feature-desc">Serviços, preços e horários na hora, sem você digitar.</div>
+                  </WhatsAppFeatureCard>
+                  <WhatsAppFeatureCard>
+                    <div className="feature-icon">📅</div>
+                    <div className="feature-title">Agenda sozinho</div>
+                    <div className="feature-desc">Consulta a agenda real e confirma com o barbeiro escolhido.</div>
+                  </WhatsAppFeatureCard>
+                </WhatsAppFeatures>
+                <WhatsAppCTA
+                  href="/criar-conta"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleStartFree();
+                  }}
+                >
+                  Testar grátis por 10 dias →
+                </WhatsAppCTA>
+              </WhatsAppContent>
+              <WhatsAppMockupContainer>
+                <AnimatedChat
+                  title="Barbearia Gestão Boa 💈"
+                  tag="IA"
+                  messages={AI_CHAT}
+                />
+              </WhatsAppMockupContainer>
+            </div>
+          </WhatsAppSection>
+
+          {/* PILAR 2: MENSAGENS AUTOMÁTICAS */}
+          <WhatsAppSection id="whatsapp-automacao">
+            <div className="whatsapp-inner">
+              <WhatsAppMockupContainer style={{ order: 0 }}>
+                <AnimatedChat
+                  title="Barbearia Gestão Boa 💈"
+                  tag="Automático"
+                  messages={AUTO_CHAT}
+                />
+              </WhatsAppMockupContainer>
+              <WhatsAppContent>
+                <WhatsAppBadge>⚡ Mensagens automáticas</WhatsAppBadge>
+                <WhatsAppHeading>
+                  Lembretes e promoções <span>no piloto automático</span>
+                </WhatsAppHeading>
+                <WhatsAppDescription>
+                  Lembrete de horário, feliz aniversário com cupom, aviso ao
+                  barbeiro e convite de retorno para quem sumiu. Tudo enviado
+                  pelo WhatsApp sem você pausar o corte.
+                </WhatsAppDescription>
+                <WhatsAppFeatures>
+                  <WhatsAppFeatureCard>
+                    <div className="feature-icon">⏰</div>
+                    <div className="feature-title">Lembrete de Horário</div>
+                    <div className="feature-desc">Cliente avisado antes do horário para evitar cadeira vazia.</div>
+                  </WhatsAppFeatureCard>
+                  <WhatsAppFeatureCard>
+                    <div className="feature-icon">🎂</div>
+                    <div className="feature-title">Feliz Aniversário</div>
+                    <div className="feature-desc">Mensagem com cupom exclusivo no dia do cliente.</div>
+                  </WhatsAppFeatureCard>
+                  <WhatsAppFeatureCard>
+                    <div className="feature-icon">📣</div>
+                    <div className="feature-title">Aviso ao Barbeiro</div>
+                    <div className="feature-desc">Barbeiro notificado a cada novo agendamento.</div>
+                  </WhatsAppFeatureCard>
+                  <WhatsAppFeatureCard>
+                    <div className="feature-icon">🔄</div>
+                    <div className="feature-title">Convite de Retorno</div>
+                    <div className="feature-desc">Reativa clientes que não voltam há semanas.</div>
+                  </WhatsAppFeatureCard>
+                </WhatsAppFeatures>
+              </WhatsAppContent>
+            </div>
+          </WhatsAppSection>
+
+
+          {/* PILAR 3: GESTÃO */}
           <EssentialsSection id="beneficios">
-            <SectionTitle>Tudo que você precisa para crescer</SectionTitle>
+            <SectionTitle>Gestão completa na palma da mão</SectionTitle>
             <SectionSubtitle>
-              Simplificamos a gestão para você focar no que importa: o corte.
+              Agenda, financeiro, comissões e clientes em um só app. Você foca no que importa: o corte.
             </SectionSubtitle>
 
             <EssentialsGrid>
@@ -266,7 +466,7 @@ const Barbershop: React.FC = () => {
                 <EssentialTitle>Lembretes WhatsApp</EssentialTitle>
                 <EssentialText>
                   O sistema avisa seus clientes automaticamente. Reduza os furos
-                  na agenda em até 90%.
+                  na agenda.
                 </EssentialText>
               </EssentialCard>
 
@@ -316,158 +516,11 @@ const Barbershop: React.FC = () => {
             </EssentialsGrid>
           </EssentialsSection>
 
-          {/* ===== WHATSAPP HERO SECTION ===== */}
-          <WhatsAppSection id="whatsapp-automacao">
-            <div className="whatsapp-inner">
-              <WhatsAppContent>
-                <WhatsAppBadge>🤖 Automação WhatsApp para Barbearias</WhatsAppBadge>
-                <WhatsAppHeading>
-                  Sua barbearia no <span>piloto automático</span> pelo WhatsApp
-                </WhatsAppHeading>
-                <WhatsAppDescription>
-                  O Gestão Boa envia mensagens automáticas pelo WhatsApp para seus clientes:
-                  lembretes de corte e barba, feliz aniversário com cupom, aviso ao barbeiro e
-                  convite de retorno. Tudo sem você precisar digitar uma única mensagem ou pausar o corte.
-                </WhatsAppDescription>
-
-                <WhatsAppCounter>
-                  <div className="counter-number">+30.000</div>
-                  <div className="counter-label">
-                    mensagens WhatsApp<br />enviadas automaticamente
-                  </div>
-                </WhatsAppCounter>
-
-                <WhatsAppFeatures>
-                  <WhatsAppFeatureCard>
-                    <div className="feature-icon">⏰</div>
-                    <div className="feature-title">Lembrete de Horário</div>
-                    <div className="feature-desc">Cliente lembrado 1 dia antes. Reduza até 90% das faltas e cadeiras vazias.</div>
-                  </WhatsAppFeatureCard>
-                  <WhatsAppFeatureCard>
-                    <div className="feature-icon">🎂</div>
-                    <div className="feature-title">Feliz Aniversário</div>
-                    <div className="feature-desc">Mensagem automática com cupom de desconto exclusivo no dia especial do cliente.</div>
-                  </WhatsAppFeatureCard>
-                  <WhatsAppFeatureCard>
-                    <div className="feature-icon">📣</div>
-                    <div className="feature-title">Aviso ao Barbeiro</div>
-                    <div className="feature-desc">Barbeiro notificado no WhatsApp na hora que um cliente agenda pelo seu link.</div>
-                  </WhatsAppFeatureCard>
-                  <WhatsAppFeatureCard>
-                    <div className="feature-icon">🔄</div>
-                    <div className="feature-title">Convite de Retorno</div>
-                    <div className="feature-desc">Reativa clientes que não cortam o cabelo há mais de 20 ou 30 dias automaticamente.</div>
-                  </WhatsAppFeatureCard>
-                </WhatsAppFeatures>
-
-                <WhatsAppCTA
-                  href="/criar-conta"
-                  title="Quero automatizar minha barbearia"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate("/criar-conta");
-                  }}
-                >
-                  Quero automatizar minha barbearia →
-                </WhatsAppCTA>
-              </WhatsAppContent>
-
-              <WhatsAppMockupContainer>
-                <WAChatMockup>
-                  <div className="phone-notch" />
-                  <div className="phone-screen">
-                    <WAChatHeader>
-                      <div className="avatar">GB</div>
-                      <div className="info">
-                        <strong>Barbearia Gestão Boa 💈</strong>
-                        <span>• Online agora</span>
-                      </div>
-                      <span className="bot-tag">Automático</span>
-                    </WAChatHeader>
-
-                    <WAChatBody>
-                      {/* Bubble 1: Lembrete de Agendamento */}
-                      <WABubble>
-                        <span className="bubble-badge">⏰ Lembrete de Horário</span>
-                        <div>
-                          Fala, <strong>Lucas</strong>! 💈 Passando para lembrar do seu horário de{" "}
-                          <strong>Corte & Barba Terapia</strong> amanhã às <strong>15:00</strong> com o barbeiro Bruno.
-                        </div>
-                        <div style={{ marginTop: "6px", fontSize: "0.82rem", color: "#2563eb", fontWeight: 600 }}>
-                          Responda <strong>1</strong> para confirmar ou <strong>2</strong> para reagendar.
-                        </div>
-                        <div className="time">
-                          10:30
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        </div>
-                      </WABubble>
-
-                      {/* Bubble 2: Resposta do Cliente */}
-                      <WABubble $outgoing>
-                        <div>1 - Confirmado, meu irmão! Até amanhã! 👊</div>
-                        <div className="time">
-                          10:32
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        </div>
-                      </WABubble>
-
-                      {/* Bubble 3: Feliz Aniversário */}
-                      <WABubble>
-                        <span
-                          className="bubble-badge"
-                          style={{
-                            background: "#fef3c7",
-                            color: "#b45309",
-                          }}
-                        >
-                          🎂 Feliz Aniversário!
-                        </span>
-                        <div>
-                          🎉 Parabéns, <strong>Lucas</strong>! Toda a equipe da barbearia te deseja um dia fera!
-                          Preparamos um presente: use o cupom <strong>NIVERVIP</strong> e ganhe{" "}
-                          <strong>15% OFF</strong> na sua próxima visita! 🍺✂️
-                        </div>
-                        <div className="time">
-                          09:00
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        </div>
-                      </WABubble>
-
-                      {/* Bubble 4: Aviso ao Profissional */}
-                      <WABubble>
-                        <span
-                          className="bubble-badge"
-                          style={{
-                            background: "#dbeafe",
-                            color: "#1d4ed8",
-                          }}
-                        >
-                          📣 Novo Agendamento!
-                        </span>
-                        <div>
-                          Ei <strong>Bruno</strong>! ✂️ Novo agendamento confirmado: <strong>Lucas Silva</strong>{" "}
-                          — <strong>Corte & Barba</strong> amanhã às <strong>15:00</strong>.
-                        </div>
-                        <div className="time">
-                          10:33
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        </div>
-                      </WABubble>
-                    </WAChatBody>
-                  </div>
-                </WAChatMockup>
-              </WhatsAppMockupContainer>
-            </div>
-          </WhatsAppSection>
-
           {/* VIDEO DEMO SECTION */}
           <VideoSection>
             <VideoWrapper>
               <VideoContainer>
-                <video autoPlay muted loop playsInline>
-                  <source src="/video app.mp4" type="video/mp4" />
-                  Seu navegador não suporta vídeos.
-                </video>
+                <LazyVideo src="/video-app-leve.mp4" poster="/video-app-poster.jpg" />
               </VideoContainer>
 
               <VideoTextContent>
@@ -506,6 +559,77 @@ const Barbershop: React.FC = () => {
               </VideoTextContent>
             </VideoWrapper>
           </VideoSection>
+
+          {/* TESTIMONIALS */}
+          <TestimonialsSection id="depoimentos">
+            <ReviewsSummary>
+              <div style={{ display: "flex" }}>
+                {[...Array(5)].map((_, i) => (
+                  <StarIcon key={i} width={20} color="#f59e0b" />
+                ))}
+              </div>
+              <span>4.9/5</span> de avaliação dos clientes
+            </ReviewsSummary>
+            <SectionTitle>Quem usa, cresce.</SectionTitle>
+
+            <TestimonialGrid>
+              <TestimonialCard>
+                <p
+                  style={{
+                    fontStyle: "italic",
+                    color: "#475569",
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  "Antes eu perdia uns 3, 4 clientes por semana porque esquecia
+                  de confirmar. Agora o sistema manda lembrete sozinho. Meu
+                  faturamento subiu!"
+                </p>
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
+                >
+                  <img
+                    src="/leandro.png"
+                    loading="lazy"
+                    alt="Leandro"
+                    style={{ width: 50, height: 50, borderRadius: "50%" }}
+                  />
+                  <div>
+                    <strong style={{ display: "block", color: "#0f172a" }}>
+                      Leandro Figueiredo
+                    </strong>
+                    <span style={{ fontSize: "0.9rem", color: "#64748b" }}>
+                      Barbearia Duque
+                    </span>
+                  </div>
+                </div>
+              </TestimonialCard>
+
+                          <TestimonialCard>
+                <p
+                  style={{
+                    fontStyle: "italic",
+                    color: "#475569",
+                    marginBottom: "1.5rem",
+                  }}
+                >
+                  "Fora de série! Eu te chamo, tu me responde. Tinha muito
+                  receio, pois já contratei outros serviços e não tinha esse
+                  retorno pra tirar minhas dúvidas. Tu responde, tira minhas
+                  dúvidas, não faz corpo mole e me mostra tudo certinho. Cara,
+                  tá show de bola!"
+                </p>
+                <div>
+                  <strong style={{ display: "block", color: "#0f172a" }}>
+                    Gustavo Fonseca
+                  </strong>
+                  <span style={{ fontSize: "0.9rem", color: "#64748b" }}>
+                    Conceito Barbearia
+                  </span>
+                </div>
+              </TestimonialCard>
+</TestimonialGrid>
+          </TestimonialsSection>
 
           {/* PRICING SECTION */}
           <PricingSection id="planos">
@@ -565,6 +689,9 @@ const Barbershop: React.FC = () => {
                       <CheckCircleIcon width={20} /> Agenda Online 24h
                     </li>
                     <li>
+                      <CheckCircleIcon width={20} /> <strong>Atendente de IA no WhatsApp</strong>
+                    </li>
+                    <li>
                       <CheckCircleIcon width={20} /> Lembretes via WhatsApp
                     </li>
                     <li>
@@ -620,6 +747,9 @@ const Barbershop: React.FC = () => {
                       <strong>Tudo do Básico +</strong>
                     </li>
                     <li>
+                      <CheckCircleIcon width={20} /> <strong>Atendente de IA no WhatsApp</strong>
+                    </li>
+                    <li>
                       <CheckCircleIcon width={20} /> 2 a 3 Profissionais
                     </li>
                     <li>
@@ -634,7 +764,7 @@ const Barbershop: React.FC = () => {
                   </PlanFeatures>
                 </div>
                 <Button
-                  text="Escolher Plano Crescimento"
+                  text="Começar Teste Grátis"
                   method={() => handleSelectPlan("crescimento")}
                   type="focused"
                   style={{
@@ -669,6 +799,9 @@ const Barbershop: React.FC = () => {
                     <li>
                       <CheckCircleIcon width={20} />{" "}
                       <strong>Tudo do Crescimento +</strong>
+                    </li>
+                    <li>
+                      <CheckCircleIcon width={20} /> <strong>Atendente de IA no WhatsApp</strong>
                     </li>
                     <li>
                       <CheckCircleIcon width={20} /> 4 a 6 Profissionais
@@ -724,6 +857,9 @@ const Barbershop: React.FC = () => {
                       <strong>Tudo do Empresarial +</strong>
                     </li>
                     <li>
+                      <CheckCircleIcon width={20} /> <strong>Atendente de IA no WhatsApp</strong>
+                    </li>
+                    <li>
                       <CheckCircleIcon width={20} /> Profissionais Ilimitados
                     </li>
                     <li>
@@ -754,81 +890,38 @@ const Barbershop: React.FC = () => {
             </PricingGrid>
           </PricingSection>
 
-          {/* TESTIMONIALS */}
-          <TestimonialsSection id="depoimentos">
-            <ReviewsSummary>
-              <div style={{ display: "flex" }}>
-                {[...Array(5)].map((_, i) => (
-                  <StarIcon key={i} width={20} color="#f59e0b" />
-                ))}
-              </div>
-              <span>4.9/5</span> baseado em 500+ avaliações
-            </ReviewsSummary>
-            <SectionTitle>Quem usa, cresce.</SectionTitle>
-
-            <TestimonialGrid>
-              <TestimonialCard>
-                <p
+          {/* FAQ */}
+          <EssentialsSection id="duvidas">
+            <SectionTitle>Perguntas frequentes</SectionTitle>
+            <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "left" }}>
+              {FAQ_ITEMS.map((item) => (
+                <details
+                  key={item.q}
                   style={{
-                    fontStyle: "italic",
-                    color: "#475569",
-                    marginBottom: "1.5rem",
+                    background: "#ffffff",
+                    border: "1px solid #e2e8f0",
+                    borderRadius: 12,
+                    padding: "1rem 1.25rem",
+                    marginBottom: "0.75rem",
                   }}
                 >
-                  "Antes eu perdia uns 3, 4 clientes por semana porque esquecia
-                  de confirmar. Agora o sistema manda lembrete sozinho. Meu
-                  faturamento subiu 40%!"
-                </p>
-                <div
-                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
-                >
-                  <img
-                    src="/leandro.png"
-                    alt="Leandro"
-                    style={{ width: 50, height: 50, borderRadius: "50%" }}
-                  />
-                  <div>
-                    <strong style={{ display: "block", color: "#0f172a" }}>
-                      Leandro Figueiredo
-                    </strong>
-                    <span style={{ fontSize: "0.9rem", color: "#64748b" }}>
-                      Barbearia Duque
-                    </span>
-                  </div>
-                </div>
-              </TestimonialCard>
+                  <summary
+                    style={{
+                      cursor: "pointer",
+                      fontWeight: 700,
+                      color: "#0f172a",
+                    }}
+                  >
+                    {item.q}
+                  </summary>
+                  <p style={{ color: "#475569", marginTop: "0.75rem" }}>
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </EssentialsSection>
 
-              <TestimonialCard>
-                <p
-                  style={{
-                    fontStyle: "italic",
-                    color: "#475569",
-                    marginBottom: "1.5rem",
-                  }}
-                >
-                  "Não aguento mais cliente ligando no meio do corte. Agora
-                  mando o link e pronto. Mudou minha vida."
-                </p>
-                <div
-                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
-                >
-                  <img
-                    src="/PedroArthur.jpg"
-                    alt="Pedro"
-                    style={{ width: 50, height: 50, borderRadius: "50%" }}
-                  />
-                  <div>
-                    <strong style={{ display: "block", color: "#0f172a" }}>
-                      Pedro Arthur
-                    </strong>
-                    <span style={{ fontSize: "0.9rem", color: "#64748b" }}>
-                      Prime Barbershop
-                    </span>
-                  </div>
-                </div>
-              </TestimonialCard>
-            </TestimonialGrid>
-          </TestimonialsSection>
 
           {/* FINAL CTA */}
           <FinalCTASection>

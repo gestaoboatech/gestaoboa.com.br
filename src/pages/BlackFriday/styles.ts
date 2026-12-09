@@ -1,369 +1,420 @@
-import styled from 'styled-components';
+import styled, { keyframes } from "styled-components";
+
+const pulse = keyframes`
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 20px rgba(255, 87, 34, 0.45);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 6px 28px rgba(255, 193, 7, 0.65);
+  }
+`;
 
 export const PageContainer = styled.div`
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  padding: 60px 0 40px;
-  
-  @media (max-width: 768px) {
-    padding: 40px 0 20px;
-  }
+  background: radial-gradient(circle at top center, #1e1b2e 0%, #0d0f17 45%, #07080d 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
 `;
 
-export const ContentWrapper = styled.div`
-  max-width: 1400px;
+export const MainContent = styled.main`
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 20px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-  
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  padding: 48px 20px 80px;
+
+  @media (max-width: 768px) {
+    padding: 32px 16px 56px;
   }
 `;
 
-export const LeftSection = styled.div`
-  color: #ffffff;
-  padding: 20px 0;
-  
-  @media (max-width: 1024px) {
-    padding: 20px 0;
-  }
+export const HeroSection = styled.section`
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 40px;
 `;
 
 export const BlackFridayBadge = styled.div`
-  display: inline-block;
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8800 100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ff5722 0%, #ff9800 100%);
   color: #ffffff;
-  padding: 12px 24px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.9rem;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.875rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
-  animation: pulse 2s infinite;
-  
-  @keyframes pulse {
-    0%, 100% {
-      transform: scale(1);
-      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
-    }
-    50% {
-      transform: scale(1.05);
-      box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
-    }
-  }
+  letter-spacing: 1.2px;
+  margin-bottom: 20px;
+  animation: ${pulse} 2.2s infinite ease-in-out;
 `;
 
-export const MainTitle = styled.h1`
-  font-size: 2.5rem;
+export const HeroTitle = styled.h1`
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: #ffffff;
+
   span {
-    background: linear-gradient(135deg, #ff6b35 0%, #ffd93d 100%);
+    background: linear-gradient(135deg, #ff7a00 0%, #ffd54f 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
-  @media (max-width: 768px) {
-    font-size: 2rem;
-  }
-  
-  @media (max-width: 480px) {
-    font-size: 1.75rem;
-  }
 `;
 
-export const Subtitle = styled.p`
-  font-size: 1.1rem;
-  line-height: 1.5;
-  color: #e0e0e0;
-  margin-bottom: 32px;
-  
+export const HeroSubtitle = styled.p`
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0 auto 28px;
+  max-width: 680px;
+
   strong {
-    color: #ffd93d;
+    color: #ffd54f;
     font-weight: 700;
   }
-  
+
   @media (max-width: 768px) {
     font-size: 1rem;
-    margin-bottom: 24px;
   }
 `;
 
-export const BenefitsSection = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+export const CountdownWrapper = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 193, 7, 0.25);
+  border-radius: 16px;
+  padding: 12px 22px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
 `;
 
-export const BenefitCard = styled.div`
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 16px;
-  transition: all 0.3s ease;
-  
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 107, 53, 0.3);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(255, 107, 53, 0.2);
-  }
-`;
-
-export const BenefitIcon = styled.div`
-  font-size: 2rem;
-  margin-bottom: 8px;
-`;
-
-export const BenefitTitle = styled.h3`
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 6px;
-`;
-
-export const BenefitDescription = styled.p`
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: #b0b0b0;
-`;
-
-export const RightSection = styled.div`
-  position: sticky;
-  top: 100px;
-  
-  @media (max-width: 1024px) {
-    position: relative;
-    top: 0;
-  }
-`;
-
-export const FormSection = styled.div`
-  background: #ffffff;
-  border-radius: 24px;
-  padding: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  
-  @media (max-width: 768px) {
-    padding: 30px 20px;
-    border-radius: 16px;
-  }
-`;
-
-export const FormTitle = styled.h2`
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: #1a1a2e;
-  margin-bottom: 12px;
-  text-align: center;
-  
-  @media (max-width: 768px) {
-    font-size: 1.5rem;
-  }
-`;
-
-export const FormSubtitle = styled.p`
-  font-size: 1rem;
-  line-height: 1.6;
-  color: #666;
-  margin-bottom: 32px;
-  text-align: center;
-  
-  strong {
-    color: #ff6b35;
-    font-weight: 700;
-  }
-  
-  @media (max-width: 768px) {
-    font-size: 0.95rem;
-    margin-bottom: 24px;
-  }
-`;
-
-export const PurchaseButtonContainer = styled.div`
-  margin-top: 2rem;
-`;
-
-export const PurchaseButton = styled.button`
-  width: 100%;
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8800 100%);
-  color: #ffffff;
-  font-size: 1.2rem;
-  font-weight: 700;
-  padding: 1.5rem 2rem;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
+export const CountdownLabel = styled.span`
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
-  animation: pulse 2s infinite;
-  
+`;
+
+export const CountdownBlocks = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+export const CountdownUnit = styled.div`
+  background: rgba(255, 122, 0, 0.16);
+  border: 1px solid rgba(255, 122, 0, 0.45);
+  border-radius: 10px;
+  padding: 6px 12px;
+  min-width: 54px;
+  text-align: center;
+
+  strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffd54f;
+    line-height: 1.1;
+  }
+
+  small {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #cbd5e1;
+    letter-spacing: 0.5px;
+  }
+`;
+
+export const TrustBanner = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 20px;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 32px;
+
+  span.dot {
+    color: #64748b;
+    @media (max-width: 640px) {
+      display: none;
+    }
+  }
+`;
+
+export const PlansGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 56px;
+  align-items: stretch;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const PlanCard = styled.div<{ $popular?: boolean }>`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: ${({ $popular }) =>
+    $popular
+      ? "linear-gradient(180deg, #1f1b2e 0%, #141724 100%)"
+      : "rgba(255, 255, 255, 0.04)"};
+  border: 1.5px solid
+    ${({ $popular }) => ($popular ? "#ff9800" : "rgba(255, 255, 255, 0.1)")};
+  border-radius: 20px;
+  padding: 28px 22px 24px;
+  box-shadow: ${({ $popular }) =>
+    $popular
+      ? "0 16px 40px rgba(255, 152, 0, 0.18)"
+      : "0 8px 24px rgba(0, 0, 0, 0.25)"};
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: #ff9800;
+  }
+`;
+
+export const PopularRibbon = styled.div`
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff5722 0%, #ffb300 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 12px rgba(255, 87, 34, 0.4);
+`;
+
+export const CardTop = styled.div`
+  text-align: center;
+`;
+
+export const DiscountTag = styled.span`
+  display: inline-block;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #4ade80;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+`;
+
+export const PlanTitle = styled.h2`
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px;
+`;
+
+export const UserLimit = styled.p`
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin: 0 0 18px;
+`;
+
+export const OriginalPrice = styled.div`
+  font-size: 0.95rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+  margin-bottom: 4px;
+`;
+
+export const DiscountedPrice = styled.div`
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffd54f;
+  line-height: 1.1;
+  margin-bottom: 6px;
+
+  span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+`;
+
+export const DailyEquivalent = styled.div`
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+`;
+
+export const SavingsPill = styled.div`
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffd54f;
+  background: rgba(255, 213, 79, 0.1);
+  border-radius: 8px;
+  padding: 5px 10px;
+  margin-bottom: 20px;
+`;
+
+export const SelectPlanButton = styled.button<{ $popular?: boolean }>`
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  color: #ffffff;
+  background: ${({ $popular }) =>
+    $popular
+      ? "linear-gradient(135deg, #ff5722 0%, #ff9800 100%)"
+      : "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)"};
+  box-shadow: ${({ $popular }) =>
+    $popular
+      ? "0 8px 20px rgba(255, 87, 34, 0.35)"
+      : "0 6px 16px rgba(37, 99, 235, 0.3)"};
+  transition: transform 0.2s ease, filter 0.2s ease;
+
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+    filter: brightness(1.08);
   }
-  
-  &:active {
-    transform: translateY(0);
+`;
+
+export const ComparisonSection = styled.section`
+  margin-bottom: 56px;
+`;
+
+export const SectionHeading = styled.h2`
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 24px;
+`;
+
+export const TableWrapper = styled.div`
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+`;
+
+export const ComparisonTable = styled.table`
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.95rem;
   }
-  
-  @keyframes pulse {
-    0%, 100% {
-      transform: scale(1);
-      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
-    }
-    50% {
-      transform: scale(1.02);
-      box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
-    }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: #e2e8f0;
   }
-  
-  @media (max-width: 768px) {
+
+  thead th {
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    font-weight: 800;
     font-size: 1rem;
-    padding: 1.2rem 1.5rem;
+  }
+
+  thead th.popular-col {
+    color: #ffd54f;
+    background: rgba(255, 152, 0, 0.1);
+  }
+
+  td.popular-col {
+    background: rgba(255, 152, 0, 0.05);
+  }
+
+  tr.group-row td {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffd54f;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
   }
 `;
 
-export const SecurePaymentText = styled.p`
-  text-align: center;
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: #666;
-`;
-
-export const PriceSection = styled.div`
-  background: linear-gradient(135deg, #fff8e1 0%, #ffe0b2 100%);
-  border-radius: 16px;
-  padding: 24px;
-  margin-bottom: 24px;
-  border: 2px solid #ff6b35;
-  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.15);
-`;
-
-export const PriceSectionTitle = styled.h3`
-  text-align: center;
-  font-size: 1.3rem;
+export const CheckIcon = styled.span`
+  color: #4ade80;
   font-weight: 800;
-  color: #1a1a2e;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 1.1rem;
 `;
 
-export const PriceItem = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 107, 53, 0.2);
-  
-  &:last-child {
-    border-bottom: none;
-  }
-`;
-
-export const PriceItemLabel = styled.span`
-  font-size: 0.95rem;
-  color: #333;
-  font-weight: 500;
-  flex: 1;
-`;
-
-export const PriceItemValue = styled.span`
+export const CrossIcon = styled.span`
+  color: #64748b;
   font-size: 1rem;
-  color: #666;
-  font-weight: 600;
-  text-decoration: line-through;
-  opacity: 0.7;
 `;
 
-export const TotalSection = styled.div`
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 2px solid #ff6b35;
-`;
-
-export const TotalRow = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-`;
-
-export const TotalLabel = styled.span`
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #1a1a2e;
-`;
-
-export const TotalValue = styled.span`
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #666;
-  text-decoration: line-through;
-`;
-
-export const BlackFridayPrice = styled.div`
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8800 100%);
-  border-radius: 12px;
-  padding: 16px;
+export const SupportBox = styled.section`
   text-align: center;
-  margin-top: 12px;
-  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
-`;
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.12) 0%, rgba(255, 193, 7, 0.08) 100%);
+  border: 1px solid rgba(255, 152, 0, 0.3);
+  border-radius: 20px;
+  padding: 36px 24px;
 
-export const BlackFridayPriceLabel = styled.div`
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 8px;
-`;
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #ffffff;
+  }
 
-export const BlackFridayPriceValue = styled.div`
-  color: #ffffff;
-  font-size: 3rem;
-  font-weight: 900;
-  line-height: 1;
-  
-  @media (max-width: 768px) {
-    font-size: 2.5rem;
+  p {
+    color: #cbd5e1;
+    margin: 0 0 22px;
+    font-size: 1rem;
   }
 `;
 
-export const SaveBadge = styled.div`
-  background: #ffd93d;
-  color: #1a1a2e;
-  font-size: 0.95rem;
+export const SupportButton = styled.button`
+  background: #22c55e;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 1rem;
   font-weight: 800;
-  padding: 8px 16px;
-  border-radius: 20px;
-  display: inline-block;
-  margin-top: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-`;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
 
-export const SaveBadgeContainer = styled.div`
-  text-align: center;
+  &:hover {
+    background: #16a34a;
+    transform: translateY(-2px);
+  }
 `;

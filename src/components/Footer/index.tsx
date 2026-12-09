@@ -9,7 +9,7 @@ export default function Footer() {
             <FooterGrid>
                 <FooterCol className="brand-col">
                     <Link to="/" className="logo-link">
-                        <img src="/beasier-1-1-1@2x.png" alt="Logo Gestão Boa" width="46" height="46" />
+                        <img src="/logo-icon.svg" alt="Logo Gestão Boa" width="42" height="42" style={{ borderRadius: "10px" }} />
                         <span>Gestão Boa</span>
                     </Link>
                     <p className="tagline">

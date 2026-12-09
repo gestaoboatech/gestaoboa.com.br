@@ -2,7 +2,7 @@
 import emailjs from "@emailjs/browser";
 import { FormHandles, SubmitHandler } from "@unform/core";
 import { Form } from "@unform/web";
-import { FunctionComponent, useEffect, useRef, useState } from "react";
+import { FunctionComponent, Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ScrollSpy from "react-ui-scrollspy";
 import * as yup from "yup";
@@ -11,6 +11,10 @@ import CustomInput from "../../components/CustomInput";
 import CustomTextarea from "../../components/CustomTextArea";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
+import LazyVideo from "../../components/LazyVideo";
+import { CanvasErrorBoundary } from "../../components/CanvasErrorBoundary";
+
+const HeroDepthCanvas = lazy(() => import("../../components/HeroDepthCanvas"));
 import { UnformErrors } from "../../interfaces/interfaces";
 import { FB_PIXEL } from "../../utils/pixel";
 
@@ -59,6 +63,29 @@ const Home: FunctionComponent = () => {
   const navigate = useNavigate();
   const formRef = useRef<FormHandles>(null);
   const viewedSections = useRef(new Set<string>());
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const [showDesktop3D, setShowDesktop3D] = useState(false);
+
+  useEffect(() => {
+    const isDesktop = window.innerWidth >= 960;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isDesktop && !reducedMotion) {
+      setShowDesktop3D(true);
+    }
+  }, []);
+
+  const handleShowcaseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!showDesktop3D || !showcaseRef.current) return;
+    const rect = showcaseRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    showcaseRef.current.style.transform = `perspective(1200px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
+  };
+
+  const handleShowcaseLeave = () => {
+    if (!showcaseRef.current) return;
+    showcaseRef.current.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+  };
 
   // Estado do carrossel
   const [currentSegmentIndex, setCurrentSegmentIndex] = useState(0);
@@ -426,6 +453,13 @@ const Home: FunctionComponent = () => {
           </nav>
 
           <Banner id="start">
+            {showDesktop3D && (
+              <CanvasErrorBoundary fallback={null}>
+                <Suspense fallback={null}>
+                  <HeroDepthCanvas theme="light" />
+                </Suspense>
+              </CanvasErrorBoundary>
+            )}
             <div className="content">
               <a
                 href="/criar-conta"
@@ -443,8 +477,9 @@ const Home: FunctionComponent = () => {
               </a>
               <h1 className="title">Gestão inteligente para o seu negócio</h1>
               <div className="subtitle">
-                Automatize seu WhatsApp com lembretes inteligentes, simplifique
-                agendamentos e organize comissões. Gerencie tudo em um app e veja sua receita decolar!
+                Atendente virtual com IA que responde e agenda no WhatsApp,
+                mensagens automáticas para seus clientes, controle financeiro e
+                comissões em um só sistema.
               </div>
 
               <div className="buttons">
@@ -482,7 +517,14 @@ const Home: FunctionComponent = () => {
                 </a>
               </div>
             </div>
-            <div className="dual-showcase-container">
+
+            <div
+              ref={showcaseRef}
+              className="dual-showcase-container"
+              onMouseMove={handleShowcaseMove}
+              onMouseLeave={handleShowcaseLeave}
+              style={{ transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)", willChange: "transform" }}
+            >
               <div className="showcase-glow-flare" />
               
               {/* Moldura do Computador (Web) */}
@@ -496,11 +538,14 @@ const Home: FunctionComponent = () => {
                   <div className="window-address-bar">
                     <span className="lock-icon">🔒</span> app.gestaoboa.com.br
                   </div>
+                  <div className="window-badge">
+                    🤖 IA + WhatsApp 24h Ativos
+                  </div>
                 </div>
                 <div className="desktop-screen">
                   <img
                     src="/web-agenda.png"
-                    alt="Gestão Boa Sistema Web no Computador - Agenda Completa"
+                    alt="Gestão Boa Sistema Web - Agenda sincronizada com Atendente de IA e WhatsApp Automático"
                     loading="eager"
                     width="1000"
                     height="580"
@@ -516,8 +561,8 @@ const Home: FunctionComponent = () => {
                 </div>
                 <div className="phone-screen">
                   <img
-                    src="/app-dashboard.png"
-                    alt="Gestão Boa App Mobile no Celular - Dashboard do Caixa e Vendas"
+                    src="/alerta.png"
+                    alt="Notificação automática no WhatsApp enviada pelo Gestão Boa"
                     loading="eager"
                     width="461"
                     height="931"
@@ -648,14 +693,15 @@ const Home: FunctionComponent = () => {
           <WhatsAppSection id="whatsapp-automacao">
             <div className="whatsapp-inner">
               <WhatsAppContent>
-                <WhatsAppBadge>🤖 Automação WhatsApp — Nosso Diferencial</WhatsAppBadge>
+                <WhatsAppBadge>🤖 IA + Automação no WhatsApp</WhatsAppBadge>
                 <WhatsAppHeading>
                   Seu negócio no <span>piloto automático</span> pelo WhatsApp
                 </WhatsAppHeading>
                 <WhatsAppDescription>
-                  O Gestão Boa envia mensagens automáticas pelo WhatsApp para seus clientes:
-                  lembretes de agendamento, feliz aniversário com cupom, aviso ao profissional e
-                  convite de retorno. Tudo sem você precisar digitar uma única mensagem.
+                  O Gestão Boa conta com atendente virtual com IA que responde seus
+                  clientes e agenda horários no WhatsApp, além de enviar lembretes,
+                  feliz aniversário com cupom, aviso ao profissional e convite de
+                  retorno. Tudo sem você precisar digitar uma única mensagem.
                 </WhatsAppDescription>
 
                 <WhatsAppCounter>
@@ -669,7 +715,7 @@ const Home: FunctionComponent = () => {
                   <WhatsAppFeatureCard>
                     <div className="feature-icon">⏰</div>
                     <div className="feature-title">Lembrete de Agendamento</div>
-                    <div className="feature-desc">Cliente lembrado 1 dia antes. Reduza até 90% dos no-shows.</div>
+                    <div className="feature-desc">Cliente lembrado 1 dia antes. Evite faltas e horários vazios.</div>
                   </WhatsAppFeatureCard>
                   <WhatsAppFeatureCard>
                     <div className="feature-icon">🎂</div>
@@ -721,20 +767,8 @@ const Home: FunctionComponent = () => {
                           Olá, <strong>Mariana</strong>! 💇‍♀️ Passando para lembrar do seu horário de{" "}
                           <strong>Corte & Hidratação</strong> amanhã às <strong>14:30</strong> com o Bruno.
                         </div>
-                        <div style={{ marginTop: "6px", fontSize: "0.82rem", color: "#0077b6", fontWeight: 600 }}>
-                          Responda <strong>1</strong> para confirmar ou <strong>2</strong> para reagendar.
-                        </div>
                         <div className="time">
                           10:30
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        </div>
-                      </WABubble>
-
-                      {/* Bubble 2: Resposta do Cliente */}
-                      <WABubble $outgoing>
-                        <div>1 - Confirmadíssimo! Até amanhã! ✨</div>
-                        <div className="time">
-                          10:32
                           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                         </div>
                       </WABubble>
@@ -1549,11 +1583,9 @@ const Home: FunctionComponent = () => {
               <div className="player">
                 <VideoContainer>
                   <div className="phone-notch" />
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
+                  <LazyVideo
+                    src="/video-app-leve.mp4"
+                    poster="/video-app-poster.jpg"
                     onClick={(e) => {
                       const video = e.currentTarget;
                       if (video.paused) {
@@ -1593,10 +1625,7 @@ const Home: FunctionComponent = () => {
                         });
                       }
                     }}
-                  >
-                    <source src="/video app.mp4" type="video/mp4" />
-                    Seu navegador não suporta vídeos.
-                  </video>
+                  />
                 </VideoContainer>
               </div>
             </div>
@@ -1705,14 +1734,12 @@ const Home: FunctionComponent = () => {
                   Como funciona a automação de WhatsApp?
                 </summary>
                 <p>
-                  O Gestão Boa possui um chatbot inteligente que envia mensagens
-                  automáticas pelo WhatsApp para seus clientes. Você pode
-                  configurar: lembretes de agendamento (enviados 1 dia antes),
-                  mensagens de feliz aniversário com cupom de desconto
-                  personalizado, aviso ao profissional quando um cliente agenda
-                  pelo site, e convites de retorno para clientes que não
-                  visitam há tempo. Já enviamos mais de 25.000 mensagens
-                  automáticas pela plataforma!
+                  O Gestão Boa possui um atendente virtual com IA que responde
+                  clientes e faz agendamentos direto no WhatsApp, além de enviar
+                  mensagens automáticas: lembretes de agendamento, feliz
+                  aniversário com cupom de desconto, aviso ao profissional quando
+                  um cliente agenda, e convites de retorno para clientes que não
+                  visitam há tempo.
                 </p>
               </details>
             </div>

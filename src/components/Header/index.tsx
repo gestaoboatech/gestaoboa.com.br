@@ -92,7 +92,7 @@ export default function Header() {
       }}
     >
       <Logo onClick={() => navigate("/")}>
-        <LogoImg src="/beasier-1-1-1@2x.png" alt="Logo Gestão Boa" width="36" height="36" />
+        <LogoImg src="/logo-icon.svg" alt="Logo Gestão Boa" width="38" height="38" />
         <Title>Gestão Boa</Title>
       </Logo>{" "}
       <Links>
@@ -122,14 +122,6 @@ export default function Header() {
           onClick={(e) => handleNavClick(e, "/preco", "Planos")}
         >
           PLANOS
-        </LinkItem>
-        <LinkItem
-          href="/influenciador"
-          title="Seja um afiliado Gestão Boa"
-          $active={location.pathname === "/influenciador"}
-          onClick={(e) => handleNavClick(e, "/influenciador", "afiliado")}
-        >
-          SEJA UM AFILIADO
         </LinkItem>
         <LinkItem
           href="/sobre"
@@ -185,14 +177,6 @@ export default function Header() {
           onClick={(e) => handleNavClick(e, "/preco", "Planos")}
         >
           PLANOS
-        </LinkItem>
-        <LinkItem
-          href="/influenciador"
-          title="Seja um afiliado Gestão Boa"
-          $active={location.pathname === "/influenciador"}
-          onClick={(e) => handleNavClick(e, "/influenciador", "afiliado")}
-        >
-          SEJA UM AFILIADO
         </LinkItem>
         <LinkItem
           href="/sobre"

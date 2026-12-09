@@ -7,33 +7,12 @@ import { Container } from "../Terms/styles";
 import PaymentForm from "./components/PaymentForm";
 import PriceTag from "./components/PriceTag";
 import UserRegistrationForm from "./components/UserRegistrationForm";
-import "./styles.css";
-
-type PlanType = "Anual" | "Semestral" | "Mensal";
-
-const PLAN_PRICES: Record<
+import {
+  FEATURE_GROUPS,
+  PLAN_PRICES,
   PlanType,
-  { Basico: number; Standard: number; Premium: number; Ilimitado: number }
-> = {
-  Mensal: {
-    Basico: 79.90,
-    Standard: 99.90,
-    Premium: 129.90,
-    Ilimitado: 179.90,
-  },
-  Semestral: {
-    Basico: 69.90,
-    Standard: 89.90,
-    Premium: 119.90,
-    Ilimitado: 169.90,
-  },
-  Anual: {
-    Basico: 64.90,
-    Standard: 79.90,
-    Premium: 109.90,
-    Ilimitado: 159.90,
-  },
-};
+} from "./pricingData";
+import "./styles.css";
 
 const Price = () => {
   const navigate = useNavigate();
@@ -60,45 +39,7 @@ const Price = () => {
     };
   };
 
-  const featureGroups = [
-    {
-      name: "Clientes e Agenda",
-      features: [
-        { name: "Agenda Online Inteligente", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "Lembretes Automáticos via WhatsApp", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "CRM com Histórico de Clientes", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-      ],
-    },
-    {
-      name: "Financeiro e Comissões",
-      features: [
-        { name: "Fluxo de Caixa Simplificado", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "Controle de Receitas e Despesas", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "Cálculo Automático de Comissões", basico: false, crescimento: true, empresarial: true, ilimitado: true },
-      ],
-    },
-    {
-      name: "Estoque e Produtos",
-      features: [
-        { name: "Gestão Completa de Estoque", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "Controle de Produtos e Serviços", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-      ],
-    },
-    {
-      name: "Equipe e Limites",
-      features: [
-        { name: "Gestão de Equipe e Desempenho", basico: false, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "Profissionais (Usuários)", basico: "1 Usuário", crescimento: "2-3 Usuários", empresarial: "4-6 Usuários", ilimitado: "Ilimitados" },
-      ],
-    },
-    {
-      name: "Relatórios e Suporte",
-      features: [
-        { name: "Relatórios de Desempenho", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-        { name: "Suporte via WhatsApp", basico: true, crescimento: true, empresarial: true, ilimitado: true },
-      ],
-    },
-  ];
+  const featureGroups = FEATURE_GROUPS;
 
   const renderFeatureVal = (val: boolean | string) => {
     if (typeof val === "string") {

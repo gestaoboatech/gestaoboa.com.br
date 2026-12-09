@@ -118,20 +118,26 @@ export const Logo = styled.div`
 `
 
 export const LogoImg = styled.img`
-    width: 48px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    object-fit: contain;
     user-select: none;
     -webkit-user-drag: none;
 
     @media (max-width: 1030px){
-        width: 40px;
+        width: 36px;
+        height: 36px;
     }
 
     @media (max-width: 800px){
-        width: 36px;
+        width: 34px;
+        height: 34px;
     }
     
     @media (max-width: 480px) {
         width: 32px;
+        height: 32px;
     }
 `
 

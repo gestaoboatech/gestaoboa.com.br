@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import LazyVideo from "../../components/LazyVideo";
 import { FB_PIXEL } from "../../utils/pixel";
 import SalaoHeroForm from "./components/SalaoHeroForm";
 import { CheckCircleIcon, StarIcon } from "@heroicons/react/24/solid";
@@ -15,8 +16,6 @@ import {
   TicketIcon,
   DevicePhoneMobileIcon,
   ComputerDesktopIcon,
-  UserGroupIcon,
-  ClockIcon,
 } from "@heroicons/react/24/outline";
 
 import {
@@ -34,16 +33,10 @@ import {
   SalaoHeroSocialProof,
   AuthorityStrip,
   SectionHeader,
-  PillarsSection,
-  PillarsGrid,
-  PillarCard,
   ShowcaseSection,
   ShowcaseWrapper,
   VideoContainer,
   ShowcaseContent,
-  SegmentsSection,
-  SegmentsGrid,
-  SegmentCard,
   FeaturesSection,
   FeaturesGrid,
   FeatureCard,
@@ -232,7 +225,7 @@ const SalaoEstetica: React.FC = () => {
               </HeroTitle>
 
               <HeroSubtitle style={{ textAlign: "inherit", margin: "0 0 1.75rem" }}>
-                Menos correria, mais gestão. Agendamentos online 24h, lembretes automáticos no WhatsApp e controle completo de comissões.
+                Atendente virtual com IA que responde e agenda clientes no WhatsApp, mensagens automáticas, gestão financeira e controle de comissões em um só sistema.
               </HeroSubtitle>
 
               <SalaoHeroChecklist>
@@ -251,7 +244,7 @@ const SalaoEstetica: React.FC = () => {
                 <SalaoHeroChecklistItem>
                   <CheckCircleIcon />
                   <span>
-                    <strong>Controle automático de comissões</strong> da sua equipe
+                    <strong>Atendente de IA no WhatsApp</strong> responde e agenda 24h por você
                   </span>
                 </SalaoHeroChecklistItem>
               </SalaoHeroChecklist>
@@ -259,7 +252,7 @@ const SalaoEstetica: React.FC = () => {
               <SalaoHeroSocialProof>
                 <div className="stars">★★★★★</div>
                 <span>
-                  Nota <strong>4.9 / 5.0</strong> • Mais de <strong>40.000</strong> agendamentos realizados
+                  Nota <strong>4.9 / 5.0</strong> • Mais de <strong>60 mil</strong> agendamentos realizados
                 </span>
               </SalaoHeroSocialProof>
             </SalaoHeroLeft>
@@ -275,7 +268,7 @@ const SalaoEstetica: React.FC = () => {
               <span>Reais gerenciados</span>
             </div>
             <div className="authority-item">
-              <strong>+45.000</strong>
+              <strong>+60 mil</strong>
               <span>Agendamentos realizados</span>
             </div>
             <div className="authority-item">
@@ -285,80 +278,18 @@ const SalaoEstetica: React.FC = () => {
           </AuthorityStrip>
         </HeroSection>
 
-        {/* THE 4 PILLARS SECTION (IDENTIDADE VISUAL) */}
-        <PillarsSection>
-          <SectionHeader>
-            <span className="section-tag">Identidade & Propósito</span>
-            <h2>Feito para simplificar a sua rotina</h2>
-            <p>
-              Quatro pilares pensados especialmente para o crescimento e a
-              elegância do seu espaço de beleza.
-            </p>
-          </SectionHeader>
-
-          <PillarsGrid>
-            {/* Pilar 1 */}
-            <PillarCard>
-              <div className="pillar-icon-box">
-                <CalendarDaysIcon />
-              </div>
-              <h3>Mais controle no dia a dia</h3>
-              <p>
-                Agenda online inteligente 24h, sem furos, com confirmações
-                automáticas e zero conflito de horários.
-              </p>
-            </PillarCard>
-
-            {/* Pilar 2 */}
-            <PillarCard>
-              <div className="pillar-icon-box">
-                <UserGroupIcon />
-              </div>
-              <h3>Clientes fiéis, sempre</h3>
-              <p>
-                Histórico detalhado de procedimentos, preferências registradas e
-                lembretes de retorno para manter a casa cheia.
-              </p>
-            </PillarCard>
-
-            {/* Pilar 3 */}
-            <PillarCard>
-              <div className="pillar-icon-box">
-                <ChartBarIcon />
-              </div>
-              <h3>Decisões com base em dados</h3>
-              <p>
-                Clareza total do faturamento, serviços mais rentáveis, produtos
-                em estoque e cálculo de comissões em 1 clique.
-              </p>
-            </PillarCard>
-
-            {/* Pilar 4 */}
-            <PillarCard>
-              <div className="pillar-icon-box">
-                <ClockIcon />
-              </div>
-              <h3>Mais tempo para o que importa</h3>
-              <p>
-                Adeus horas perdidas no WhatsApp. Recupere sua tranquilidade
-                para cuidar de clientes e expandir seu negócio.
-              </p>
-            </PillarCard>
-          </PillarsGrid>
-        </PillarsSection>
-
         {/* ===== WHATSAPP HERO SECTION ===== */}
         <WhatsAppSection id="whatsapp-automacao">
           <div className="whatsapp-inner">
             <WhatsAppContent>
-              <WhatsAppBadge>✨ Automação WhatsApp para Salões & Estética</WhatsAppBadge>
+              <WhatsAppBadge>🤖 IA + Automação no WhatsApp</WhatsAppBadge>
               <WhatsAppHeading>
                 Seu salão e clínica no <span>piloto automático</span> pelo WhatsApp
               </WhatsAppHeading>
               <WhatsAppDescription>
-                O Gestão Boa cuida da comunicação com suas clientes pelo WhatsApp: confirmações de horário,
-                lembretes inteligentes, parabéns com presente exclusivo e convite para retorno e retoque.
-                Sua recepção livre e sua agenda sempre lotada.
+                O Gestão Boa conta com atendente virtual com IA que responde dúvidas e faz agendamentos no WhatsApp,
+                além de enviar lembretes automáticos, feliz aniversário com cupom e convite de retorno.
+                Sua recepção livre e sua agenda sempre organizada.
               </WhatsAppDescription>
 
               <WhatsAppCounter>
@@ -372,7 +303,7 @@ const SalaoEstetica: React.FC = () => {
                 <WhatsAppFeatureCard>
                   <div className="feature-icon">⏰</div>
                   <div className="feature-title">Lembrete de Horário</div>
-                  <div className="feature-desc">Cliente lembrada com antecedência. Reduza até 90% dos no-shows e atrasos.</div>
+                  <div className="feature-desc">Cliente lembrada com antecedência. Evite faltas e horários vazios na agenda.</div>
                 </WhatsAppFeatureCard>
                 <WhatsAppFeatureCard>
                   <div className="feature-icon">🎂</div>
@@ -424,20 +355,8 @@ const SalaoEstetica: React.FC = () => {
                         Olá, <strong>Juliana</strong>! 🌸 Passando para lembrar do seu horário de{" "}
                         <strong>Mechas & Tratamento Capilar</strong> amanhã às <strong>14:00</strong> com a especialista Camila.
                       </div>
-                      <div style={{ marginTop: "6px", fontSize: "0.82rem", color: "#1d56c0", fontWeight: 600 }}>
-                        Responda <strong>1</strong> para confirmar ou <strong>2</strong> para reagendar.
-                      </div>
                       <div className="time">
                         10:30
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                      </div>
-                    </WABubble>
-
-                    {/* Bubble 2: Resposta do Cliente */}
-                    <WABubble $outgoing>
-                      <div>1 - Confirmadíssimo! Já estou ansiosa! ✨</div>
-                      <div className="time">
-                        10:32
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                       </div>
                     </WABubble>
@@ -496,10 +415,7 @@ const SalaoEstetica: React.FC = () => {
           <Container>
             <ShowcaseWrapper>
               <VideoContainer>
-                <video autoPlay muted loop playsInline>
-                  <source src="/video app.mp4" type="video/mp4" />
-                  Seu navegador não suporta vídeos.
-                </video>
+                <LazyVideo src="/video-app-leve.mp4" poster="/video-app-poster.jpg" />
               </VideoContainer>
 
               <ShowcaseContent>
@@ -522,7 +438,7 @@ const SalaoEstetica: React.FC = () => {
                     <CheckCircleIcon />
                     <span>
                       <strong>Lembretes automáticos via WhatsApp:</strong>{" "}
-                      Reduza em até 90% as faltas e atrasos.
+                      Evite faltas e atrasos avisando suas clientes antes do horário.
                     </span>
                   </li>
                   <li>
@@ -558,116 +474,6 @@ const SalaoEstetica: React.FC = () => {
             </ShowcaseWrapper>
           </Container>
         </ShowcaseSection>
-
-        {/* SEGMENTS SECTION */}
-        <SegmentsSection>
-          <SectionHeader>
-            <span className="section-tag">Segmentos Atendidos</span>
-            <h2>Perfeito para todo o universo da beleza</h2>
-            <p>
-              Recursos customizados para as necessidades reais de cada
-              especialidade.
-            </p>
-          </SectionHeader>
-
-          <SegmentsGrid>
-            {/* 1. Salões & Cabeleireiros */}
-            <SegmentCard>
-              <div className="segment-image-container">
-                <img
-                  src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&auto=format&fit=crop&q=80"
-                  alt="Salões de Beleza e Cabeleireiros"
-                  loading="lazy"
-                />
-              </div>
-              <div className="segment-content">
-                <span className="segment-badge">Hair & Beauty</span>
-                <h4>Salões & Cabeleireiros</h4>
-                <p>
-                  Gestão ágil de múltiplos profissionais, divisão de comissões,
-                  venda de cosméticos e controle de estoque de tinturas e
-                  produtos.
-                </p>
-              </div>
-            </SegmentCard>
-
-            {/* 2. Clínicas de Estética */}
-            <SegmentCard>
-              <div className="segment-image-container">
-                <img
-                  src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&auto=format&fit=crop&q=80"
-                  alt="Clínicas de Estética e Biomédicas"
-                  loading="lazy"
-                />
-              </div>
-              <div className="segment-content">
-                <span className="segment-badge">Estética Avançada</span>
-                <h4>Clínicas de Estética</h4>
-                <p>
-                  Fichas de anamnese, controle de pacotes e sessões, histórico
-                  fotográfico e evolução detalhada de procedimentos.
-                </p>
-              </div>
-            </SegmentCard>
-
-            {/* 3. Esmalterias & Nail Designers */}
-            <SegmentCard>
-              <div className="segment-image-container">
-                <img
-                  src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&auto=format&fit=crop&q=80"
-                  alt="Esmalterias e Nail Designers"
-                  loading="lazy"
-                />
-              </div>
-              <div className="segment-content">
-                <span className="segment-badge">Nails & Care</span>
-                <h4>Esmalterias & Nail Designers</h4>
-                <p>
-                  Agendamento rápido por serviço (alongamento, manutenção,
-                  blindagem) e lembretes automáticos de retorno periódico.
-                </p>
-              </div>
-            </SegmentCard>
-
-            {/* 4. Spas & Massoterapia */}
-            <SegmentCard>
-              <div className="segment-image-container">
-                <img
-                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=80"
-                  alt="Spas e Massoterapia"
-                  loading="lazy"
-                />
-              </div>
-              <div className="segment-content">
-                <span className="segment-badge">Bem-estar & Relax</span>
-                <h4>Spas & Massoterapia</h4>
-                <p>
-                  Reserva de salas e macas, pacotes de bem-estar e controle de
-                  tempo de cada sessão sem choques de horário.
-                </p>
-              </div>
-            </SegmentCard>
-
-            {/* 6. Maquiadoras & Studios */}
-            <SegmentCard>
-              <div className="segment-image-container">
-                <img
-                  src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&auto=format&fit=crop&q=80"
-                  alt="Maquiadoras e Studios de Noivas"
-                  loading="lazy"
-                />
-              </div>
-              <div className="segment-content">
-                <span className="segment-badge">Make & Noivas</span>
-                <h4>Maquiadoras & Studios</h4>
-                <p>
-                  Agenda personalizada para noivas, eventos, formaturas, com
-                  adiantamentos de sinal e relatórios financeiros claros.
-                </p>
-              </div>
-            </SegmentCard>
-          </SegmentsGrid>
-        </SegmentsSection>
 
         {/* FEATURES GRID SECTION */}
         <FeaturesSection>
@@ -889,6 +695,12 @@ const SalaoEstetica: React.FC = () => {
                     <span>Agenda Online Inteligente 24h</span>
                   </li>
                   <li>
+                    <CheckCircleIcon />{" "}
+                    <span>
+                      <strong>Atendente de IA no WhatsApp</strong>
+                    </span>
+                  </li>
+                  <li>
                     <CheckCircleIcon /> <span>Lembretes via WhatsApp</span>
                   </li>
                   <li>
@@ -941,6 +753,12 @@ const SalaoEstetica: React.FC = () => {
                   <li>
                     <CheckCircleIcon />{" "}
                     <span>
+                      <strong>Atendente de IA no WhatsApp</strong>
+                    </span>
+                  </li>
+                  <li>
+                    <CheckCircleIcon />{" "}
+                    <span>
                       <strong>2 a 3 Profissionais</strong>
                     </span>
                   </li>
@@ -965,7 +783,7 @@ const SalaoEstetica: React.FC = () => {
                 $featured
                 onClick={() => handleSelectPlan("crescimento")}
               >
-                Escolher Plano Crescimento
+                Começar Teste Grátis
               </PlanCTAButton>
             </PlanCard>
 
@@ -997,6 +815,12 @@ const SalaoEstetica: React.FC = () => {
                     <CheckCircleIcon />{" "}
                     <span>
                       <strong>Tudo do Crescimento +</strong>
+                    </span>
+                  </li>
+                  <li>
+                    <CheckCircleIcon />{" "}
+                    <span>
+                      <strong>Atendente de IA no WhatsApp</strong>
                     </span>
                   </li>
                   <li>
@@ -1056,6 +880,12 @@ const SalaoEstetica: React.FC = () => {
                     <CheckCircleIcon />{" "}
                     <span>
                       <strong>Tudo do Empresarial +</strong>
+                    </span>
+                  </li>
+                  <li>
+                    <CheckCircleIcon />{" "}
+                    <span>
+                      <strong>Atendente de IA no WhatsApp</strong>
                     </span>
                   </li>
                   <li>
@@ -1131,6 +961,17 @@ const SalaoEstetica: React.FC = () => {
                 profissional visualize apenas sua própria agenda e seus valores,
                 mantendo os dados financeiros globais visíveis apenas para a
                 administração.
+              </p>
+            </FAQItem>
+
+            <FAQItem>
+              <summary>
+                Como funciona o atendente virtual com IA no WhatsApp?
+              </summary>
+              <p>
+                Ele responde suas clientes automaticamente no WhatsApp, mostra os
+                serviços e valores, consulta os horários livres de cada
+                profissional e confirma o agendamento direto na conversa.
               </p>
             </FAQItem>
 

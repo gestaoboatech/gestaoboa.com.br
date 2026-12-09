@@ -1625,36 +1625,44 @@ export const WAChatMockup = styled.div`
 `;
 
 export const WAChatHeader = styled.div`
-  background: #008069;
-  padding: 0.75rem 1rem;
+  background: #202c33;
+  padding: 0.65rem 0.85rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   user-select: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  .back-arrow {
+    color: #aebac1;
+    display: flex;
+    align-items: center;
+    margin-right: 2px;
+  }
 
   .avatar {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: #ffffff;
+    background: linear-gradient(135deg, #00a884 0%, #0077b6 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #008069;
-    font-weight: 800;
-    font-size: 1.05rem;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
     position: relative;
+    flex-shrink: 0;
 
     &::after {
       content: '';
       position: absolute;
       bottom: 0px;
       right: 0px;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       background: #25d366;
-      border: 2px solid #008069;
+      border: 2px solid #202c33;
       border-radius: 50%;
       animation: ${onlinePulse} 2s infinite ease-in-out;
     }
@@ -1662,74 +1670,146 @@ export const WAChatHeader = styled.div`
 
   .info {
     flex: 1;
+    min-width: 0;
 
     strong {
       display: block;
-      color: #ffffff;
-      font-size: 0.95rem;
+      color: #e9edef;
+      font-size: 0.9rem;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     span {
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.75rem;
-      color: #d1fae5;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: #8696a0;
     }
   }
 
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #aebac1;
+    flex-shrink: 0;
+  }
+
   .bot-tag {
-    background: rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    font-size: 0.7rem;
+    background: rgba(0, 168, 132, 0.18);
+    color: #00a884;
+    font-size: 0.65rem;
     font-weight: 700;
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: 0.03em;
   }
 `;
 
+const waPopIn = keyframes`
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+`;
+
+const waDotBounce = keyframes`
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+`;
+
 export const WAChatBody = styled.div`
-  background: #efeae2;
-  background-image: radial-gradient(#d1d7db 1.5px, transparent 1.5px);
-  background-size: 16px 16px;
-  padding: 1.15rem 0.9rem;
+  background-color: #0b141a;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  padding: 0.85rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.55rem;
+
+  .wa-date-pill {
+    align-self: center;
+    background: #182229;
+    color: #8696a0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .wa-typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 2px;
+
+    span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8696a0;
+      animation: ${waDotBounce} 1.2s infinite ease-in-out;
+
+      &:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+      &:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+    }
+  }
 `;
 
 export const WABubble = styled.div<{ $outgoing?: boolean }>`
-  max-width: 90%;
+  max-width: 86%;
   align-self: ${(props) => (props.$outgoing ? "flex-end" : "flex-start")};
-  background: ${(props) => (props.$outgoing ? "#d9fdd3" : "#ffffff")};
-  color: #111b21;
-  padding: 0.75rem 0.95rem 0.55rem;
+  background: ${(props) => (props.$outgoing ? "#005c4b" : "#202c33")};
+  color: #e9edef;
+  padding: 0.52rem 0.72rem 0.4rem;
   border-radius: ${(props) =>
-    props.$outgoing ? "14px 14px 2px 14px" : "14px 14px 14px 2px"};
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  font-size: 0.86rem;
-  line-height: 1.45;
+    props.$outgoing ? "10px 2px 10px 10px" : "2px 10px 10px 10px"};
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  font-size: 0.83rem;
+  line-height: 1.4;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: ${waPopIn} 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    ${(props) =>
+      props.$outgoing
+        ? "right: -6px; border-left: 7px solid #005c4b; border-bottom: 7px solid transparent;"
+        : "left: -6px; border-right: 7px solid #202c33; border-bottom: 7px solid transparent;"}
+    width: 0;
+    height: 0;
   }
 
   .bubble-badge {
     display: inline-block;
-    background: ${(props) =>
-      props.$outgoing ? "rgba(37, 99, 235, 0.1)" : "rgba(37, 99, 235, 0.1)"};
-    color: #2563eb;
-    font-size: 0.7rem;
+    background: rgba(0, 168, 132, 0.16);
+    color: #53bdeb;
+    font-size: 0.67rem;
     font-weight: 700;
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 4px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     text-transform: uppercase;
     user-select: none;
   }
@@ -1739,15 +1819,62 @@ export const WABubble = styled.div<{ $outgoing?: boolean }>`
     justify-content: flex-end;
     align-items: center;
     gap: 3px;
-    font-size: 0.68rem;
-    color: #667781;
-    margin-top: 5px;
+    font-size: 0.65rem;
+    color: rgba(233, 237, 239, 0.62);
+    margin-top: 3px;
     user-select: none;
 
     svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 11px;
       color: #53bdeb;
     }
+  }
+`;
+
+export const WAChatFooter = styled.div`
+  background: #0b141a;
+  padding: 0.45rem 0.55rem 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  user-select: none;
+
+  .wa-input-box {
+    flex: 1;
+    background: #202c33;
+    border-radius: 20px;
+    padding: 0.42rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #8696a0;
+    font-size: 0.8rem;
+    min-height: 34px;
+
+    .draft-text {
+      flex: 1;
+      color: #e9edef;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .placeholder {
+      flex: 1;
+      color: #8696a0;
+    }
+  }
+
+  .wa-mic-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #00a884;
+    color: #0b141a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 `;

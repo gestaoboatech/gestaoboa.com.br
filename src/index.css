@@ -1,3 +1,18 @@
+/* Tokens de design (documentados em DESIGN.md). Novos estilos devem usar estas variáveis. */
+:root {
+    --color-brand-navy: #03045e;
+    --color-brand-blue: #0077b6;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f8fafc;
+    --color-border: #e2e8f0;
+    --color-success: #22c55e;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
 }

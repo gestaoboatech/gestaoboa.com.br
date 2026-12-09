@@ -47,6 +47,7 @@ function App() {
           <Route path="/privacidade" element={<Privacy />} />
           <Route path="/sobre" element={<About />} />
           <Route path="/preco" element={<Price />} />
+          <Route path="/planos" element={<Price />} />
           <Route path="/solucao" element={<Solution />} />
           <Route path="/vendas" element={<Sales />} />
           <Route path="/barbearia" element={<Barbershop />} />
@@ -54,6 +55,7 @@ function App() {
           <Route path="/salao-esetica" element={<Navigate to="/salao-estetica" replace />} />
           <Route path="/anuncio-gestaoboa" element={<AnuncioGestaoBoa />} />
           <Route path="/black-friday" element={<BlackFriday />} />
+          <Route path="/blackfriday" element={<Navigate to="/black-friday" replace />} />
           <Route path="/botgestor" element={<BotGestor />} />
           <Route path="/bot-gestor" element={<Navigate to="/botgestor" replace />} />
           <Route path="/SincaRS" element={<SincaRS />} />
